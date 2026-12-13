@@ -12,15 +12,6 @@ const sanPham = [
 ];
 const donHang = [];
 
-// cho web ở địa chỉ khác được gọi sang
-app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', 'https://web-minishop.vercel.app');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.sendStatus(204);
-  next();
-});
-
 app.get('/api/san-pham', (req, res) => res.json(sanPham));
 app.get('/api/don-hang', (req, res) => res.json(donHang));
 app.post('/api/don-hang', (req, res) => {
@@ -31,5 +22,4 @@ app.post('/api/don-hang', (req, res) => {
   res.status(201).json(don);
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, '0.0.0.0');
+app.listen(3000, '127.0.0.1'); // chỉ nhận khách từ chính máy này (localhost)
