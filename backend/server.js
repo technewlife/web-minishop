@@ -22,4 +22,5 @@ app.post('/api/don-hang', (req, res) => {
   res.status(201).json(don);
 });
 
-app.listen(3000, '127.0.0.1'); // chỉ nhận khách từ chính máy này (localhost)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0'); // nhận khách trên mọi đường mạng của máy
