@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<g transform="translate(200 150) scale(1.08) translate(-200 -150)">
+<path d="M98 166 V148 C98 84 144 46 200 46 C256 46 302 84 302 148 V166" fill="none" stroke="#262b35" stroke-width="20" stroke-linecap="round"/>
+<path d="M140 68 C158 54 178 47 200 47 C222 47 242 54 260 68" fill="none" stroke="#4a515e" stroke-width="30" stroke-linecap="round"/>
+<rect x="79.0" y="155.0" width="52.0" height="92.0" rx="22" fill="#14171c" opacity="0.12"/>
+<rect x="112.0" y="156.0" width="30.0" height="76.0" rx="14" fill="#4a515e" />
+<rect x="72.0" y="148.0" width="52.0" height="92.0" rx="22" fill="#262b35" />
+<rect x="86.0" y="170.0" width="24.0" height="48.0" rx="12" fill="#3a414d" />
+<rect x="95.0" y="182.0" width="6.0" height="24.0" rx="3" fill="#3563ee" />
+<rect x="283.0" y="155.0" width="52.0" height="92.0" rx="22" fill="#14171c" opacity="0.12"/>
+<rect x="258.0" y="156.0" width="30.0" height="76.0" rx="14" fill="#4a515e" />
+<rect x="276.0" y="148.0" width="52.0" height="92.0" rx="22" fill="#262b35" />
+<rect x="290.0" y="170.0" width="24.0" height="48.0" rx="12" fill="#3a414d" />
+<rect x="299.0" y="182.0" width="6.0" height="24.0" rx="3" fill="#3563ee" />
+</g>
+</svg>

@@ -1,0 +1,25 @@
+const path = require('path');
+const express = require('express');
+const app = express();
+app.use(express.json());
+// chạy ở máy: đưa luôn trang web ra tại http://localhost:3000
+if (!process.env.RENDER) app.use(express.static(path.join(__dirname, '..', 'web')));
+
+const sanPham = [
+  { id: 1, ten: 'Bàn phím cơ', gia: 890000 },
+  { id: 2, ten: 'Chuột không dây', gia: 350000 },
+  { id: 3, ten: 'Tai nghe', gia: 590000 },
+];
+const donHang = [];
+
+app.get('/api/san-pham', (req, res) => res.json(sanPham));
+app.get('/api/don-hang', (req, res) => res.json(donHang));
+app.post('/api/don-hang', (req, res) => {
+  if (!req.body?.sanPhamId) return res.status(400).json({ loi: 'Thiếu sanPhamId' });
+  const don = { id: donHang.length + 1, sanPhamId: req.body.sanPhamId, luc: new Date().toISOString() };
+  donHang.push(don);
+  console.log('Đơn mới:', don);
+  res.status(201).json(don);
+});
+
+app.listen(3000, '127.0.0.1'); // chỉ nhận khách từ chính máy này (localhost)

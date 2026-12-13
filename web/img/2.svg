@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<g transform="translate(200 152) scale(1.14) translate(-200 -152)">
+<path d="M200 46 C244 46 268 80 268 132 C268 160 262 176 262 196 C262 236 236 258 200 258 C164 258 138 236 138 196 C138 176 132 160 132 132 C132 80 156 46 200 46 Z" transform="translate(9 9)" fill="#14171c" opacity="0.12"/>
+<path d="M200 46 C244 46 268 80 268 132 C268 160 262 176 262 196 C262 236 236 258 200 258 C164 258 138 236 138 196 C138 176 132 160 132 132 C132 80 156 46 200 46 Z" fill="#f7f7f8"/>
+<path d="M200 46 C244 46 268 80 268 132 C268 160 262 176 262 196 C262 236 236 258 200 258 C232 244 244 218 244 188 C244 164 250 146 250 122 C250 84 232 56 200 46 Z" fill="#d9dce2"/>
+<path d="M135 141 C170 154 230 154 265 141" fill="none" stroke="#b9bec8" stroke-width="2.5"/>
+<path d="M200 47 V150" stroke="#b9bec8" stroke-width="2.5"/>
+<rect x="190.0" y="72.0" width="20.0" height="48.0" rx="10" fill="#262b35" />
+<rect x="193.0" y="82.0" width="14.0" height="2.4" rx="1" fill="#59616f" />
+<rect x="193.0" y="90.0" width="14.0" height="2.4" rx="1" fill="#59616f" />
+<rect x="193.0" y="98.0" width="14.0" height="2.4" rx="1" fill="#59616f" />
+<rect x="193.0" y="106.0" width="14.0" height="2.4" rx="1" fill="#59616f" />
+<circle cx="200" cy="226" r="4" fill="#3563ee"/>
+</g>
+</svg>
