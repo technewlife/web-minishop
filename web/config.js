@@ -1,1 +1,1 @@
-const API = 'http://localhost:3000';
+const API = 'https://web-minishop.onrender.com';
