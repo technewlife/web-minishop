@@ -8,6 +8,8 @@ Cần: một tài khoản GitHub và ba công cụ:
 - Git: https://git-scm.com/downloads
 - VS Code: https://code.visualstudio.com
 
+Trên Windows: cài Node.js và Git cứ giữ lựa chọn mặc định (không cần tích ô cài thêm công cụ của Node.js), cài xong mới mở VS Code. Nếu PowerShell chặn `npm`, đổi terminal sang Command Prompt.
+
 ## Chạy ở máy
 
 ```
@@ -35,22 +37,24 @@ git push -u origin main
 
 ## Cách 1: Vercel (phần giao diện)
 
-Import kho, chọn **Root Directory** là `web`, **Framework Preset** là `Other`. Gói Hobby chỉ dành cho việc cá nhân, không dùng để buôn bán.
+Import kho, chọn **Root Directory** là `web`, **Framework Preset** là `Other` (màn tạo dự án ghi là Application Preset). Gói Hobby chỉ dành cho việc cá nhân, không dùng để buôn bán.
 
 ## Cách 2: Render (phần xử lý)
 
 Web Service, Root Directory `backend`, Build Command `npm install`, Start Command `node server.js`, gói Free.
 
-Sửa 1, ở cuối `backend/server.js` (thay dòng `app.listen`), và sửa 2, đặt trước các dòng `app.get`:
+**Sửa 1** (chạy được trên Render): ở **cuối** `backend/server.js`, thay dòng `app.listen` bằng:
 
 ```js
-// Sửa 1 (chạy được trên Render)
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0');
+```
 
-// Sửa 2 (cho web ở Vercel gọi sang; đặt trước các app.get)
+**Sửa 2** (cho web ở Vercel gọi sang): chèn vào **trước** các dòng `app.get`, không phải ở cuối tệp:
+
+```js
 app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', '«LINK NGẮN VERCEL, ví dụ https://ten-cua-ban.vercel.app»');
+  res.setHeader('Access-Control-Allow-Origin', 'https://ten-cua-ban.vercel.app');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -72,7 +76,7 @@ winget install --id Cloudflare.cloudflared -e
 
 Trên macOS dùng `brew install cloudflared`; trên Ubuntu hoặc Debian dùng bốn lệnh ở phần "Cài cloudflared trong Ubuntu" bên dưới.
 
-Đóng hết cửa sổ VS Code, mở lại. Terminal 1: `cd backend` rồi `node server.js`. Terminal 2: `cloudflared tunnel --url http://127.0.0.1:3000`. Xong việc bấm Control C ở cả hai, rồi `git restore web/config.js`.
+Đóng hết cửa sổ VS Code, mở lại. Terminal 1: `cd backend` rồi `node server.js`. Terminal 2: `cloudflared tunnel --url http://127.0.0.1:3000`. Xong việc bấm Control C ở cả hai, rồi `git restore web/config.js` (chưa dùng Git thì tự sửa lại dòng địa chỉ như cũ).
 
 ### Phần nâng cao: Ubuntu (WSL) + Nginx
 
