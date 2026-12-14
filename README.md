@@ -2,7 +2,11 @@
 
 Mã mẫu của video "Đưa website lên Internet miễn phí" (kênh TechNewLife). Đây là **bản lúc đầu**, chưa sửa lỗi nào, để bạn làm theo từng bước.
 
-Cần: Node.js bản LTS, Git, VS Code, một tài khoản GitHub.
+Cần: một tài khoản GitHub và ba công cụ:
+
+- Node.js bản LTS: https://nodejs.org
+- Git: https://git-scm.com/downloads
+- VS Code: https://code.visualstudio.com
 
 ## Chạy ở máy
 
@@ -31,7 +35,7 @@ git push -u origin main
 
 ## Cách 1: Vercel (phần giao diện)
 
-Import kho, chọn **Root Directory** là `web`. Gói Hobby chỉ dành cho việc cá nhân, không dùng để buôn bán.
+Import kho, chọn **Root Directory** là `web`, **Framework Preset** là `Other`. Gói Hobby chỉ dành cho việc cá nhân, không dùng để buôn bán.
 
 ## Cách 2: Render (phần xử lý)
 
@@ -65,6 +69,8 @@ Sửa `web/config.js` thành `const API = '';`, rồi:
 ```
 winget install --id Cloudflare.cloudflared -e
 ```
+
+Trên macOS dùng `brew install cloudflared`; trên Ubuntu hoặc Debian dùng bốn lệnh ở phần "Cài cloudflared trong Ubuntu" bên dưới.
 
 Đóng hết cửa sổ VS Code, mở lại. Terminal 1: `cd backend` rồi `node server.js`. Terminal 2: `cloudflared tunnel --url http://127.0.0.1:3000`. Xong việc bấm Control C ở cả hai, rồi `git restore web/config.js`.
 
